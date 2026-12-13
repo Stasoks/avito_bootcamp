@@ -1,0 +1,14 @@
+torch==2.9.1
+numpy==2.2.6
+pandas==2.3.3
+catboost==1.2.8
+transformers==4.57.1
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+safetensors==0.7.0
+accelerate==1.13.0
+gliner==0.2.21
+sentencepiece==0.2.1
+protobuf==6.33.6
+onnxruntime==1.23.2
+ipykernel==6.30.1

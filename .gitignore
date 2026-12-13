@@ -1,0 +1,16 @@
+# Данные и выгрузки
+data/
+*.csv
+*.zip
+*.jsonl
+*.parquet
+*.log
+
+# Окружение
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ruff_cache/
+catboost_info/

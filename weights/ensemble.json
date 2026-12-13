@@ -1,0 +1,284 @@
+{
+  "sources": {
+    "cat_cls": {
+      "run": "cat_cls",
+      "kind": "cat_cls",
+      "temperature": 1.0
+    },
+    "rubert_base/qa": {
+      "run": "rubert_base",
+      "kind": "encoder",
+      "mode": "qa",
+      "temperature": 1.6,
+      "epoch": 5
+    },
+    "rubert_base/rank": {
+      "run": "rubert_base",
+      "kind": "encoder",
+      "mode": "rank",
+      "temperature": 1.0,
+      "epoch": 5
+    },
+    "ruroberta_large/qa": {
+      "run": "ruroberta_large",
+      "kind": "encoder",
+      "mode": "qa",
+      "temperature": 1.6,
+      "epoch": 3
+    },
+    "ruroberta_large/rank": {
+      "run": "ruroberta_large",
+      "kind": "encoder",
+      "mode": "rank",
+      "temperature": 1.0,
+      "epoch": 3
+    },
+    "ruroberta_large_e1/qa": {
+      "run": "ruroberta_large_e1",
+      "kind": "encoder",
+      "mode": "qa",
+      "temperature": 1.6,
+      "epoch": 1
+    },
+    "xlmr_large_e2/qa": {
+      "run": "xlmr_large_e2",
+      "kind": "encoder",
+      "mode": "qa",
+      "temperature": 1.6,
+      "epoch": 2
+    },
+    "gliner_span": {
+      "run": "gliner_span",
+      "kind": "gliner",
+      "temperature": 1.0,
+      "epoch": 3
+    },
+    "gliner_rank": {
+      "run": "gliner_rank",
+      "kind": "gliner",
+      "temperature": 1.0,
+      "epoch": 4
+    },
+    "gliner_focal": {
+      "run": "gliner_focal",
+      "kind": "gliner",
+      "temperature": 1.0,
+      "epoch": 3
+    },
+    "cross_tiny": {
+      "run": "cross_tiny",
+      "kind": "cross_encoder",
+      "temperature": 1.0,
+      "epoch": 5
+    },
+    "ruroberta_ema/qa": {
+      "run": "ruroberta_ema",
+      "kind": "encoder",
+      "mode": "qa",
+      "temperature": 1.6,
+      "epoch": 1
+    },
+    "ruroberta_ema/rank": {
+      "run": "ruroberta_ema",
+      "kind": "encoder",
+      "mode": "rank",
+      "temperature": 1.0,
+      "epoch": 1
+    }
+  },
+  "branches": [
+    {
+      "verticals": [
+        "Goods"
+      ],
+      "profile": {
+        "models": {
+          "cat_cls": 0.0423104,
+          "rubert_base/qa": 0.077572,
+          "rubert_base/rank": 0.057243999999999996,
+          "ruroberta_large/qa": 0.092928,
+          "ruroberta_large/rank": 0.0671616,
+          "ruroberta_large_e1/qa": 0.23273359999999998,
+          "xlmr_large_e2/qa": 0.31004160000000003,
+          "gliner_span": 0.12
+        },
+        "period_margin": 1.0,
+        "thresholds": {
+          "Goods": 0.2655600059437445,
+          "Transport": -0.19296920339970985,
+          "Realty": -0.2067493261847953,
+          "Services": -0.23721693867950064
+        }
+      }
+    },
+    {
+      "verticals": [
+        "Transport"
+      ],
+      "profile": {
+        "models": {
+          "cat_cls": 0.25,
+          "gliner_span": 0.25,
+          "gliner_rank": 0.25,
+          "gliner_focal": 0.25
+        },
+        "primary": {
+          "models": {
+            "cat_cls": 1.0
+          },
+          "thresholds": {
+            "Goods": 0.06089600084226768,
+            "Transport": -0.25069573514451343,
+            "Realty": -0.3539383743289295,
+            "Services": -0.7861238770939459
+          }
+        },
+        "secondary": {
+          "models": {
+            "cat_cls": 0.25,
+            "gliner_span": 0.25,
+            "gliner_rank": 0.25,
+            "gliner_focal": 0.25
+          },
+          "thresholds": {
+            "Goods": 0.21922383434990203,
+            "Transport": -0.12941827001229295,
+            "Realty": 0.3680870926050775,
+            "Services": 0.1589431778963762
+          }
+        },
+        "fraction": 0.2,
+        "span_only": false,
+        "route_by_vertical": true,
+        "cascade": true
+      }
+    },
+    {
+      "verticals": [
+        "Realty",
+        "Services"
+      ],
+      "profile": {
+        "models": {
+          "cat_cls": 0.03557946328802833,
+          "rubert_base/qa": 0.06523148271297208,
+          "rubert_base/rank": 0.048137356216436,
+          "ruroberta_large/qa": 0.0781445782698792,
+          "ruroberta_large/rank": 0.05647721793141269,
+          "ruroberta_large_e1/qa": 0.19570924824843702,
+          "xlmr_large_e2/qa": 0.26071872931859696,
+          "cross_tiny": 0.09000066600492843,
+          "ruroberta_ema/qa": 0.12000088800657124,
+          "ruroberta_ema/rank": 0.05000037000273802
+        },
+        "thresholds": {
+          "Goods": 0.04442597526951464,
+          "Transport": -0.080939587936324,
+          "Realty": -0.479717358106596,
+          "Services": -0.7480642185340933
+        },
+        "period_margin": 1.0,
+        "presence_gate": {
+          "models": {
+            "cat_cls": 0.04808,
+            "rubert_base/qa": 0.08815,
+            "rubert_base/rank": 0.06505,
+            "ruroberta_large/qa": 0.1056,
+            "ruroberta_large/rank": 0.07632,
+            "ruroberta_large_e1/qa": 0.26447,
+            "xlmr_large_e2/qa": 0.35232
+          },
+          "thresholds": {
+            "Goods": 0.04442597526951464,
+            "Transport": -0.080939587936324,
+            "Realty": -0.479717358106596,
+            "Services": -0.7480642185340933
+          }
+        },
+        "span_models": {
+          "cat_cls": 0.03557946328802833,
+          "rubert_base/qa": 0.06523148271297208,
+          "rubert_base/rank": 0.048137356216436,
+          "ruroberta_large/qa": 0.0781445782698792,
+          "ruroberta_large/rank": 0.05647721793141269,
+          "ruroberta_large_e1/qa": 0.19570924824843702,
+          "xlmr_large_e2/qa": 0.26071872931859696,
+          "cross_tiny": 0.09000066600492843,
+          "ruroberta_ema/qa": 0.12000088800657124,
+          "ruroberta_ema/rank": 0.05000037000273802
+        },
+        "cascade": true,
+        "primary": {
+          "models": {
+            "cat_cls": 0.04808,
+            "rubert_base/qa": 0.08815,
+            "rubert_base/rank": 0.06505,
+            "ruroberta_large/qa": 0.1056,
+            "ruroberta_large/rank": 0.07632,
+            "ruroberta_large_e1/qa": 0.26447,
+            "xlmr_large_e2/qa": 0.35232
+          },
+          "thresholds": {
+            "Goods": 0.04442597526951464,
+            "Transport": -0.080939587936324,
+            "Realty": -0.479717358106596,
+            "Services": -0.7480642185340933
+          }
+        },
+        "secondary": {
+          "models": {
+            "cat_cls": 0.03557946328802833,
+            "rubert_base/qa": 0.06523148271297208,
+            "rubert_base/rank": 0.048137356216436,
+            "ruroberta_large/qa": 0.0781445782698792,
+            "ruroberta_large/rank": 0.05647721793141269,
+            "ruroberta_large_e1/qa": 0.19570924824843702,
+            "xlmr_large_e2/qa": 0.26071872931859696,
+            "cross_tiny": 0.09000066600492843,
+            "ruroberta_ema/qa": 0.12000088800657124,
+            "ruroberta_ema/rank": 0.05000037000273802
+          },
+          "thresholds": {
+            "Goods": 0.04442597526951464,
+            "Transport": -0.080939587936324,
+            "Realty": -0.479717358106596,
+            "Services": -0.7480642185340933
+          },
+          "period_margin": 1.0,
+          "presence_gate": {
+            "models": {
+              "cat_cls": 0.04808,
+              "rubert_base/qa": 0.08815,
+              "rubert_base/rank": 0.06505,
+              "ruroberta_large/qa": 0.1056,
+              "ruroberta_large/rank": 0.07632,
+              "ruroberta_large_e1/qa": 0.26447,
+              "xlmr_large_e2/qa": 0.35232
+            },
+            "thresholds": {
+              "Goods": 0.04442597526951464,
+              "Transport": -0.080939587936324,
+              "Realty": -0.479717358106596,
+              "Services": -0.7480642185340933
+            }
+          },
+          "span_models": {
+            "cat_cls": 0.03557946328802833,
+            "rubert_base/qa": 0.06523148271297208,
+            "rubert_base/rank": 0.048137356216436,
+            "ruroberta_large/qa": 0.0781445782698792,
+            "ruroberta_large/rank": 0.05647721793141269,
+            "ruroberta_large_e1/qa": 0.19570924824843702,
+            "xlmr_large_e2/qa": 0.26071872931859696,
+            "cross_tiny": 0.09000066600492843,
+            "ruroberta_ema/qa": 0.12000088800657124,
+            "ruroberta_ema/rank": 0.05000037000273802
+          }
+        },
+        "fraction": 0.06,
+        "route_by_vertical": true,
+        "span_only": true
+      }
+    }
+  ]
+}

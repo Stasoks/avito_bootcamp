@@ -1,0 +1,7 @@
+{
+  "donor": "../tiny2_clean",
+  "max_length": 192,
+  "max_tokens": 5400,
+  "max_options": 80,
+  "best_epoch": 5
+}
